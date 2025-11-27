@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BOS LOGISTICS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <div class="brand"><strong>BOS LOGISTICS</strong> — Auto-dealership Warehouse & Logistics</div>
+      <nav style="margin-left:auto" class="nav">
+        <a href="login.html" class="btn btn-ghost">Log in</a>
+        <a href="#features" class="btn btn-primary">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Manage inventory, shipments and lots, built for auto-dealerships</h1>
+        <p>Track vehicles from intake to delivery: warehouse stock, lot locations, incoming shipments, and internal transfers, all in one interface.</p>
+        <div style="margin-top:1rem">
+          <a href="login.html" class="btn btn-primary">Try BOS LOGISTICS</a>
+          <a href="#features" class="btn" style="margin-left:.5rem">Learn more</a>
+        </div>
+
+        <div id="features" class="features">
+          <div class="card p-4">
+            <h4>Inventory management</h4>
+            <p style="color:var(--muted)">Vehicle records, VINs, stock numbers, and lot placement.</p>
+          </div>
+          <div class="card p-4">
+            <h4>Shipments & logistics</h4>
+            <p style="color:var(--muted)">Track incoming/outgoing shipments, carriers, and ETAs.</p>
+          </div>
+          <div class="card p-4">
+            <h4>Lot tracking</h4>
+            <p style="color:var(--muted)">Visualize vehicle locations across multiple lots and warehouses.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card p-4" aria-hidden="true">
+        <img src="assets/illustration.svg" alt="Illustration: warehouse and vehicles" style="max-width:100%">
+      </aside>
+    </section>
+  </main>
+
+  <footer style="padding:2rem 0; text-align:center; color:var(--muted)">
+    <div class="container">© <span id="year"></span> BOS LOGISTICS</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

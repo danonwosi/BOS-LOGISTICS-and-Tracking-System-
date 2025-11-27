@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOS Payments</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{display:flex;min-height:100vh;background:#f5f5f5;overflow:hidden;}
+.sidebar{width:250px;background:#1e3a8a;color:white;display:flex;flex-direction:column;padding:2rem 1rem;}
+.sidebar h2{text-align:center;margin-bottom:2rem;color:#fbbf24;}
+.sidebar a{color:white;text-decoration:none;padding:0.75rem 1rem;margin-bottom:1rem;display:block;border-radius:5px;transition:background 0.3s;}
+.sidebar a:hover{background:#3b82f6;}
+.sidebar a.active{background:#fbbf24;color:#1e3a8a;}
+.main-content{flex:1;padding:2rem;overflow-y:auto;display:flex;flex-direction:column;align-items:center;background:url('payments-bg.jpg') no-repeat center center/cover;}
+.topbar{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:2rem;}
+.topbar h1{color:#1e3a8a;font-size:1.8rem;}
+.topbar .profile{background:#fbbf24;padding:0.5rem 1rem;border-radius:5px;cursor:pointer;}
+table{width:80%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden;box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+th,td{padding:1rem;text-align:left;border-bottom:1px solid #ddd;}
+th{background:#1e3a8a;color:white;}
+tr:hover{background:#f0f4ff;}
+.btn{padding:0.4rem 0.8rem;border:none;border-radius:5px;cursor:pointer;font-weight:bold;}
+.btn-add{background:#16a34a;color:white;margin:1rem 0;}
+.btn-edit{background:#fbbf24;color:#1e3a8a;}
+.btn-delete{background:#ef4444;color:white;}
+#paymentModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);justify-content:center;align-items:center;}
+#paymentModal .modal-content{background:white;padding:2rem;border-radius:10px;width:300px;position:relative;}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h2>BOS</h2>
+<a href="dashboard.html">Dashboard</a>
+<a href="inventory.html">Inventory</a>
+<a href="shipments.html">Shipments</a>
+<a href="payments.html" class="active">Payments</a>
+<a href="users.html">Users</a>
+</div>
+
+<div class="main-content">
+<div class="topbar">
+<h1>Payments</h1>
+<div class="profile">Admin</div>
+</div>
+
+<button class="btn btn-add">Add Payment</button>
+
+<table>
+<thead>
+<tr><th>ID</th><th>User</th><th>Amount (₵)</th><th>Date</th><th>Actions</th></tr>
+</thead>
+<tbody id="paymentsTable"></tbody>
+</table>
+</div>
+
+<div id="paymentModal">
+<div class="modal-content">
+<h3 id="modalTitle">Add Payment</h3>
+<label>User:</label><br>
+<input type="text" id="paymentUser" style="width:100%;margin-bottom:0.5rem;"><br>
+<label>Amount (₵):</label><br>
+<input type="number" id="paymentAmount" style="width:100%;margin-bottom:0.5rem;"><br>
+<label>Date:</label><br>
+<input type="date" id="paymentDate" style="width:100%;margin-bottom:0.5rem;"><br>
+<button id="saveBtn" class="btn btn-add">Save</button>
+<button id="cancelBtn" class="btn btn-delete">Cancel</button>
+</div>
+</div>
+
+<script>
+// --- LocalStorage setup ---
+let paymentsData = JSON.parse(localStorage.getItem('paymentsData')) || [];
+
+// --- Render Table ---
+function renderPayments(){
+  const tbody=document.getElementById('paymentsTable');
+  tbody.innerHTML='';
+  paymentsData.forEach((p,index)=>{
+    const row=tbody.insertRow();
+    row.insertCell(0).textContent=p.id;
+    row.insertCell(1).textContent=p.user;
+    row.insertCell(2).textContent='₵'+parseFloat(p.amount).toFixed(2);
+    row.insertCell(3).textContent=p.date;
+    const actions=row.insertCell(4);
+    actions.innerHTML=`<button class="btn btn-edit">Edit</button> <button class="btn btn-delete">Delete</button>`;
+    actions.querySelector('.btn-edit').addEventListener('click',()=>editPayment(index));
+    actions.querySelector('.btn-delete').addEventListener('click',()=>deletePayment(index));
+  });
+}
+
+// --- Modal Controls ---
+const modal=document.getElementById('paymentModal');
+const addBtn=document.querySelector('.btn-add');
+const cancelBtn=document.getElementById('cancelBtn');
+const saveBtn=document.getElementById('saveBtn');
+const modalTitle=document.getElementById('modalTitle');
+let editingIndex=null;
+
+addBtn.addEventListener('click',()=>{
+  modal.style.display='flex';
+  modalTitle.textContent='Add Payment';
+  document.getElementById('paymentUser').value='';
+  document.getElementById('paymentAmount').value='';
+  document.getElementById('paymentDate').value='';
+  editingIndex=null;
+});
+
+cancelBtn.addEventListener('click',()=>{ modal.style.display='none'; });
+
+saveBtn.addEventListener('click',()=>{
+  const user=document.getElementById('paymentUser').value.trim();
+  const amount=parseFloat(document.getElementById('paymentAmount').value);
+  const date=document.getElementById('paymentDate').value;
+  if(!user || isNaN(amount) || !date){ alert('Fill all fields!'); return;}
+  if(editingIndex!==null){
+    paymentsData[editingIndex]={...paymentsData[editingIndex], user, amount, date};
+  } else {
+    const id='PAY'+String(paymentsData.length+1).padStart(3,'0');
+    paymentsData.push({id,user,amount,date});
+  }
+  localStorage.setItem('paymentsData', JSON.stringify(paymentsData));
+  renderPayments();
+  modal.style.display='none';
+});
+
+// --- Edit/Delete ---
+function editPayment(index){
+  editingIndex=index;
+  const p=paymentsData[index];
+  modal.style.display='flex';
+  modalTitle.textContent='Edit Payment';
+  document.getElementById('paymentUser').value=p.user;
+  document.getElementById('paymentAmount').value=p.amount;
+  document.getElementById('paymentDate').value=p.date;
+}
+
+function deletePayment(index){
+  if(confirm('Delete this payment?')){
+    paymentsData.splice(index,1);
+    localStorage.setItem('paymentsData', JSON.stringify(paymentsData));
+    renderPayments();
+  }
+}
+
+// --- Initial Render ---
+renderPayments();
+
+// --- Sidebar Active Highlight ---
+const currentPage = location.pathname.split("/").pop();
+document.querySelectorAll(".sidebar a").forEach(link=>{
+  if(link.getAttribute("href")===currentPage) link.classList.add("active");
+  else link.classList.remove("active");
+});
+</script>
+
+</body>
+</html>
