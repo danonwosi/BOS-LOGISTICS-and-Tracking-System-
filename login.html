@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOS - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: url('Images/UNBC Wood Innovation Research Center.jpg') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Overlay to darken the image */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5); /* Adjust opacity as needed */
+      z-index: 0;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.9); /* Semi-transparent for effect */
+      padding: 3rem 2rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    .login-container h1 {
+      color: #1e3a8a;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 8px rgba(59,130,246,0.3);
+      outline: none;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 0.75rem;
+      background: #f59e0b;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-login:hover {
+      transform: scale(1.05);
+      background: #fbbf24;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .forgot-password {
+      margin-top: 1rem;
+      display: block;
+      font-size: 0.9rem;
+      color: #3b82f6;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .forgot-password:hover {
+      color: #1e3a8a;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    @media(max-width: 480px){
+      .login-container {
+        padding: 2rem 1.5rem;
+      }
+      .login-container h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>BOS Login</h1>
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+      </div>
+      
+<button type="button" class="btn-login" onclick="location.href='../dashboard.html'">Login</button>
+<span class="forgot-password" onclick="alert('Forgot Password feature coming soon!')">Forgot Password?</span>
+</form>
+</div>
+
+
+
+
+</body>
+</html>

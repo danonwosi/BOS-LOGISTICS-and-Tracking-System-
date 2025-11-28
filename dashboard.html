@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOS Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif;}
+body{display:flex;min-height:100vh;background:#f5f5f5;overflow:hidden;}
+.sidebar{width:250px;background:#1e3a8a;color:white;display:flex;flex-direction:column;padding:2rem 1rem;}
+.sidebar h2{text-align:center;margin-bottom:2rem;color:#fbbf24;}
+.sidebar a{color:white;text-decoration:none;padding:0.75rem 1rem;margin-bottom:1rem;display:block;border-radius:5px;transition:background 0.3s;}
+.sidebar a:hover{background:#3b82f6;}
+.sidebar a.active{background:#fbbf24;color:#1e3a8a;}
+.main-content{flex:1;padding:2rem;overflow-y:auto;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;}
+.topbar h1{color:#1e3a8a;font-size:1.8rem;}
+.topbar .profile{background:#fbbf24;padding:0.5rem 1rem;border-radius:5px;cursor:pointer;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2rem;}
+.card{background:white;padding:1.5rem;border-radius:10px;box-shadow:0 4px 8px rgba(0,0,0,0.1);transition:transform 0.3s, box-shadow 0.3s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 8px 15px rgba(0,0,0,0.15);}
+.card h3{margin-bottom:1rem;color:#1e3a8a;}
+.card p{font-size:1.2rem;font-weight:bold;}
+table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden;box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+th,td{padding:1rem;text-align:left;border-bottom:1px solid #ddd;}
+th{background:#1e3a8a;color:white;}
+tr:hover{background:#f0f4ff;}
+.chart-container{display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:2rem;}
+.chart-box{flex:1;min-width:300px;background:white;padding:1rem;border-radius:10px;box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+@media(max-width:768px){body{flex-direction:column}.sidebar{width:100%;flex-direction:row;overflow-x:auto}.sidebar a{margin:0 0.5rem}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h2>BOS</h2>
+<a href="dashboard.html" class="active">Dashboard</a>
+<a href="inventory.html">Inventory</a>
+<a href="shipments.html">Shipments</a>
+<a href="payments.html">Payments</a>
+<a href="users.html">Users</a>
+</div>
+
+<div class="main-content">
+<div class="topbar">
+<h1>Dashboard</h1>
+<div class="profile">Admin</div>
+</div>
+
+<!-- Stats Cards -->
+<div class="cards">
+<div class="card">
+<h3>Total Vehicles</h3>
+<p id="totalVehicles">0</p>
+</div>
+<div class="card">
+<h3>Total Spare Parts</h3>
+<p id="totalParts">0</p>
+</div>
+<div class="card">
+<h3>Shipments in Progress</h3>
+<p id="shipmentsInProgress">0</p>
+</div>
+<div class="card">
+<h3>Pending Deliveries</h3>
+<p id="pendingDeliveries">0</p>
+</div>
+</div>
+
+<!-- Charts -->
+<div class="chart-container">
+<div class="chart-box">
+<h3>Inventory Breakdown</h3>
+<canvas id="inventoryChart"></canvas>
+</div>
+<div class="chart-box">
+<h3>Shipments Status</h3>
+<canvas id="shipmentsChart"></canvas>
+</div>
+</div>
+
+<h2>Recent Shipments</h2>
+<table>
+<thead>
+<tr>
+<th>Shipment ID</th>
+<th>Item</th>
+<th>Type</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody id="recentShipments"></tbody>
+</table>
+
+<h2>Recent Payments</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>User</th>
+<th>Amount (₵)</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody id="recentPayments"></tbody>
+</table>
+</div>
+
+
+
+</body>
+</html>
